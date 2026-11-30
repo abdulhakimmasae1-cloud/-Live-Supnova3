@@ -5,7 +5,9 @@
 ## ไฟล์ในโปรเจกต์
 
 ```
-index.html                 หน้าเว็บและโค้ด HTML/CSS/JavaScript
+index.html                 โครงหน้าเว็บ HTML
+styles.css                 รูปแบบและสีของหน้าเว็บ
+app.js                     การทำงานของปฏิทิน การจอง Login และ Dashboard
 Banner/                    ภาพ Banner สำหรับไลฟ์
 Font/                      ฟอนต์ FC Iconic
 Ci/                         ไฟล์ CI และ Brand Guideline
@@ -21,7 +23,7 @@ Ci/                         ไฟล์ CI และ Brand Guideline
 
 ```sh
 git init
-git add index.html README.md .gitignore Banner Ci Font
+git add index.html styles.css app.js README.md .gitignore Banner Ci Font
 git commit -m "Add SUPNOVA LiveRoom prototype"
 git branch -M main
 git remote add origin https://github.com/USERNAME/REPOSITORY.git
