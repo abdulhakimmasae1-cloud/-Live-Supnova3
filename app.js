@@ -19,13 +19,23 @@ $('#todayLabel').textContent='◷　'+fmtDate(new Date());
 function save() {
   localStorage.setItem(key, JSON.stringify(bookings))
 }
+function getBookingDateBounds(){
+  let min=new Date();
+  min.setHours(0, 0, 0, 0);
+  let max=new Date(min);
+  max.setDate(max.getDate()+7);
+  return {min,max,minKey:dateKey(min),maxKey:dateKey(max)}
+}
 function renderCalendar() {
+  let bounds=getBookingDateBounds();
   let y=month.getFullYear(),
   m=month.getMonth();
   $('#monthLabel').textContent=new Intl.DateTimeFormat('th-TH', {
     month:'long', year:'numeric'
   }
   ).format(month);
+  $('#prev').disabled=new Date(y,m-1,1)<new Date(bounds.min.getFullYear(),bounds.min.getMonth(),1);
+  $('#next').disabled=new Date(y,m+1,1)>new Date(bounds.max.getFullYear(),bounds.max.getMonth(),1);
   let first=new Date(y, m, 1).getDay(),
   last=new Date(y, m+1, 0).getDate(),
   prevDays=new Date(y, m, 0).getDate(),
@@ -45,11 +55,11 @@ function renderCalendar() {
     d, inm
   }
   )=> {
-    let k=dateKey(d), cnt=bookings.filter(b=>b.date===k&&!b.cancelled).length, cls=['day', inm?'':'out', k===dateKey(selected)?'selected':'', k===dateKey(new Date())?'today':''].join(' ');return `<div class="${cls}" data-date="${k}">${d.getDate()}${cnt?`<span class="dots">${Array.from({length:Math.min(cnt,3)},(_,i)=>`<i class="dot ${i===1?'coral':''}"></i>`).join('')}</span>`:''}</div>`
+    let k=dateKey(d), cnt=bookings.filter(b=>b.date===k&&!b.cancelled).length, available=k>=bounds.minKey&&k<=bounds.maxKey, cls=['day', inm?'':'out', !available?'disabled':'', k===dateKey(selected)?'selected':'', k===dateKey(new Date())?'today':''].join(' ');return `<div class="${cls}" data-date="${k}" ${available?'':'aria-disabled="true"'}>${d.getDate()}${cnt?`<span class="dots">${Array.from({length:Math.min(cnt,3)},(_,i)=>`<i class="dot ${i===1?'coral':''}"></i>`).join('')}</span>`:''}</div>`
   }
   ).join('');
-  document.querySelectorAll('.day').forEach(el=>el.onclick=()=> {
-    let [y, m, d]=el.dataset.date.split('-').map(Number);selected=new Date(y, m-1, d);chosenSlot=null;render()
+  document.querySelectorAll('.day:not(.disabled)').forEach(el=>el.onclick=()=> {
+    let [y, m, d]=el.dataset.date.split('-').map(Number);selected=new Date(y, m-1, d);month=new Date(y, m-1, 1);chosenSlot=null;render()
   }
   )
 }
@@ -192,6 +202,12 @@ function toast(t) {
 }
 $('#bookingForm').onsubmit=e=> {
   e.preventDefault();
+  let dateBounds=getBookingDateBounds();
+  let selectedKey=dateKey(selected);
+  if(selectedKey<dateBounds.minKey||selectedKey>dateBounds.maxKey) {
+    toast('เลือกจองได้ตั้งแต่วันนี้ล่วงหน้าไม่เกิน 7 วัน');
+    return
+  }
   if(!chosenSlot||!chosenEnd) {
     toast('กรุณาเลือกเวลาเริ่มและเวลาสิ้นสุด');
     return
