@@ -1507,3 +1507,78 @@ input::placeholder {
     font-size:16px
   }
 }
+/* Larger, more readable type across the remaining pages */
+body{font-size:18px}
+.sidebar .nav{font-size:17px;padding-top:14px;padding-bottom:14px}
+.sidebar .navlabel{font-size:13px}
+.sidebar .brand{font-size:21px}
+.sidefoot{font-size:14px}
+.sidefoot b{font-size:15px}
+.topbar .crumb{font-size:15px}
+.topbar .user{font-size:16px}
+.userMeta small{font-size:13px}
+.switchUser{font-size:14px}
+.today{font-size:15px;padding:11px 14px}
+.uphead b{font-size:18px}
+.uphead span{font-size:14px}
+.bookdate{font-size:14px;width:48px;height:48px}
+.bookmeta b{font-size:16px}
+.bookmeta span{font-size:14px}
+.badge{font-size:14px;padding:6px 10px}
+.cancelBtn{font-size:15px;padding:8px 12px}
+.returnBtn{font-size:15px;padding:8px 12px}
+.empty{font-size:15px}
+.historyHead h2{font-size:36px}
+.historyHead .today{font-size:15px}
+.history-item h3{font-size:24px}
+.history-status,.history-note,.returnEquip{font-size:16px}
+.history-actions .badge{font-size:14px}
+.history-actions .cancelBtn,.history-actions .returnBtn{font-size:15px}
+.overviewTop h2{font-size:36px}
+.scopeBtn{font-size:16px;padding:10px 15px}
+.overviewFilters input{font-size:17px;height:48px}
+.kpi small{font-size:16px}
+.kpi strong{font-size:32px}
+.dashSection h3{font-size:22px}
+.dashTable{font-size:16px}
+.dashTable th,.dashTable td{padding:13px}
+.dashEmpty{font-size:16px}
+.helpIntro h2{font-size:36px}
+.helpIntro p{font-size:18px}
+.helpCard h3{font-size:24px}
+.helpCard p,.helpCard li{font-size:18px;line-height:1.75}
+.helpNotice{font-size:16px}
+.regcard h2{font-size:36px}
+.regcard>p{font-size:18px}
+.regcard .field{margin-bottom:17px}
+.regcard .field label{font-size:18px;margin-bottom:9px}
+.regcard input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),.regcard select{height:58px;font-size:20px;padding:0 15px}
+.regcard input::placeholder{font-size:18px}
+.regcard .auth-tab{font-size:17px;padding:11px}
+.regcard .primary{height:58px;font-size:20px}
+.passwordToggle{font-size:15px}
+.modal h3{font-size:25px}
+.modal p{font-size:17px;line-height:1.65}
+.modal .field label{font-size:16px}
+.modal textarea{font-size:17px!important}
+.upload{font-size:16px;padding:22px}
+.upload input{font-size:14px}
+.modal .primary{height:58px;font-size:18px}
+.toast{font-size:16px;padding:14px 20px}
+.smallnote{font-size:15px}
+@media(max-width:650px){
+  .sidebar .nav{font-size:16px}
+  .historyHead h2,.overviewTop h2,.helpIntro h2,.regcard h2{font-size:29px}
+  .history-item h3{font-size:21px}
+  .helpCard h3{font-size:21px}
+  .helpCard p,.helpCard li{font-size:16px}
+  .helpNotice{font-size:15px}
+  .dashSection h3{font-size:19px}
+  .dashTable{font-size:14px}
+  .kpi small{font-size:14px}
+  .overviewFilters input{font-size:16px}
+  .regcard .field label{font-size:17px}
+  .regcard input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),.regcard select{font-size:18px}
+  .regcard .primary{font-size:18px}
+  .modal p{font-size:16px}
+}
