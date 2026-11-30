@@ -268,17 +268,6 @@ body {
   color:#156c61;
   font-weight:700
 }
-.day.today:after {
-  content:'';
-  position:absolute;
-  bottom:5px;
-  left:50%;
-  transform:translateX(-50%);
-  width:4px;
-  height:4px;
-  background:var(--coral);
-  border-radius:50%
-}
 .dots {
   display:flex;
   gap:3px;
